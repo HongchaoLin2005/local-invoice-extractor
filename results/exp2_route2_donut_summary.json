@@ -1,0 +1,43 @@
+{
+  "model": "Route2_VATDonutTiny",
+  "params_M": 22.47,
+  "vocab_size": 520,
+  "size_fp32_mb": 85.79,
+  "size_fp16_mb": 43.31,
+  "size_int8_mb": 38.97,
+  "train_time_s": 471.1,
+  "peak_vram_gb": 7.22,
+  "cpu_int8_avg_s": 9.886,
+  "synth_val": {
+    "non_null_acc": 0.1108,
+    "null_reject": 1.0,
+    "avg_time_s": 0.1191,
+    "per_field": {
+      "invoice_code": 0.0,
+      "invoice_number": 0.0,
+      "date": 0.0,
+      "buyer_name": 0.8,
+      "buyer_tax_id": 1.0,
+      "seller_name": 0.02,
+      "amount": 0.0,
+      "tax": 0.0,
+      "total": 0.0667
+    }
+  },
+  "real_test_gpu": {
+    "non_null_acc": 0.8041,
+    "null_reject": 0.8772,
+    "avg_time_s": 0.144,
+    "per_field": {
+      "invoice_code": 0.9,
+      "invoice_number": 0.76,
+      "date": 0.86,
+      "buyer_name": 0.96,
+      "buyer_tax_id": 0.98,
+      "seller_name": 0.82,
+      "amount": 0.7,
+      "tax": 0.62,
+      "total": 0.72
+    }
+  }
+}
