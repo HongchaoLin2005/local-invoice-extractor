@@ -30,6 +30,11 @@ cd local-invoice-extractor
 pip install -r requirements.txt
 ```
 
+> 若在无图形界面的 Linux 服务器或容器中运行，由于 `rapidocr-onnxruntime` 会默认拉取桌面版 `opencv-python` 并触发 `libGL.so.1` 缺失报错，安装完依赖后请补执行一次无界面版覆盖：
+> ```bash
+> pip uninstall -y opencv-python && pip install --force-reinstall --no-deps opencv-python-headless
+> ```
+
 ### 2. 下载 v4 正式版预量化 INT4 权重（仅 375.6 MB 压缩包 / 解压 448 MB）
 
 从本仓库的 [v4.0 Release](https://github.com/HongchaoLin2005/local-invoice-extractor/releases/tag/v4.0) 下载 `v4_int4_release.tar.gz`，解压至项目根目录下的 `models/v4_int4_release/`（确保里面包含 `model.safetensors` 和 `config.json`）。
