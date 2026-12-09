@@ -1,0 +1,178 @@
+{
+  "overall": {
+    "n": 60,
+    "type_acc": 0.9667,
+    "non_null_acc": 0.718,
+    "non_null_precision": 0.8211,
+    "non_null_recall": 0.718,
+    "non_null_f1": 0.7661,
+    "null_reject": 0.9286,
+    "counts": {
+      "nn_ok": 303,
+      "nn_tot": 422,
+      "nu_ok": 221,
+      "nu_tot": 238
+    },
+    "per_field": {
+      "ticket_type": 0.9667,
+      "invoice_code": 1.0,
+      "invoice_number": 0.8,
+      "date": 1.0,
+      "buyer_name": 0.9,
+      "buyer_tax_id": 1.0,
+      "seller_name": 0.6833,
+      "origin": 0.7167,
+      "destination": 0.7167,
+      "amount": 0.3167,
+      "tax": 0.6667,
+      "total": 0.9333
+    }
+  },
+  "per_type": {
+    "增值税发票": {
+      "n": 12,
+      "type_acc": 1.0,
+      "non_null_acc": 0.8687,
+      "non_null_precision": 0.8958,
+      "non_null_recall": 0.8687,
+      "non_null_f1": 0.8821,
+      "null_reject": 1.0,
+      "counts": {
+        "nn_ok": 86,
+        "nn_tot": 99,
+        "nu_ok": 33,
+        "nu_tot": 33
+      },
+      "per_field": {
+        "ticket_type": 1.0,
+        "invoice_code": 1.0,
+        "invoice_number": 0.8333,
+        "date": 1.0,
+        "buyer_name": 1.0,
+        "buyer_tax_id": 1.0,
+        "seller_name": 1.0,
+        "origin": 1.0,
+        "destination": 1.0,
+        "amount": 0.5833,
+        "tax": 0.5833,
+        "total": 0.9167
+      }
+    },
+    "出租车票": {
+      "n": 12,
+      "type_acc": 1.0,
+      "non_null_acc": 0.6429,
+      "non_null_precision": 0.9474,
+      "non_null_recall": 0.6429,
+      "non_null_f1": 0.766,
+      "null_reject": 1.0,
+      "counts": {
+        "nn_ok": 54,
+        "nn_tot": 84,
+        "nu_ok": 48,
+        "nu_tot": 48
+      },
+      "per_field": {
+        "ticket_type": 1.0,
+        "invoice_code": 1.0,
+        "invoice_number": 1.0,
+        "date": 1.0,
+        "buyer_name": 1.0,
+        "buyer_tax_id": 1.0,
+        "seller_name": 0.5,
+        "origin": 1.0,
+        "destination": 1.0,
+        "amount": 0.0,
+        "tax": 0.0,
+        "total": 1.0
+      }
+    },
+    "火车票": {
+      "n": 12,
+      "type_acc": 1.0,
+      "non_null_acc": 0.3662,
+      "non_null_precision": 0.4407,
+      "non_null_recall": 0.3662,
+      "non_null_f1": 0.4,
+      "null_reject": 0.7377,
+      "counts": {
+        "nn_ok": 26,
+        "nn_tot": 71,
+        "nu_ok": 45,
+        "nu_tot": 61
+      },
+      "per_field": {
+        "ticket_type": 1.0,
+        "invoice_code": 1.0,
+        "invoice_number": 0.25,
+        "date": 1.0,
+        "buyer_name": 0.5,
+        "buyer_tax_id": 1.0,
+        "seller_name": 0.4167,
+        "origin": 0.0,
+        "destination": 0.0,
+        "amount": 0.0,
+        "tax": 1.0,
+        "total": 0.75
+      }
+    },
+    "飞机行程单": {
+      "n": 12,
+      "type_acc": 1.0,
+      "non_null_acc": 0.9688,
+      "non_null_precision": 0.9588,
+      "non_null_recall": 0.9688,
+      "non_null_f1": 0.9637,
+      "null_reject": 0.9722,
+      "counts": {
+        "nn_ok": 93,
+        "nn_tot": 96,
+        "nu_ok": 35,
+        "nu_tot": 36
+      },
+      "per_field": {
+        "ticket_type": 1.0,
+        "invoice_code": 1.0,
+        "invoice_number": 0.9167,
+        "date": 1.0,
+        "buyer_name": 1.0,
+        "buyer_tax_id": 1.0,
+        "seller_name": 1.0,
+        "origin": 1.0,
+        "destination": 1.0,
+        "amount": 1.0,
+        "tax": 0.75,
+        "total": 1.0
+      }
+    },
+    "网约车行程单": {
+      "n": 12,
+      "type_acc": 0.8333,
+      "non_null_acc": 0.6111,
+      "non_null_precision": 0.7333,
+      "non_null_recall": 0.6111,
+      "non_null_f1": 0.6667,
+      "null_reject": 1.0,
+      "counts": {
+        "nn_ok": 44,
+        "nn_tot": 72,
+        "nu_ok": 60,
+        "nu_tot": 60
+      },
+      "per_field": {
+        "ticket_type": 0.8333,
+        "invoice_code": 1.0,
+        "invoice_number": 1.0,
+        "date": 1.0,
+        "buyer_name": 1.0,
+        "buyer_tax_id": 1.0,
+        "seller_name": 0.5,
+        "origin": 0.5833,
+        "destination": 0.5833,
+        "amount": 0.0,
+        "tax": 1.0,
+        "total": 1.0
+      }
+    }
+  }
+}
