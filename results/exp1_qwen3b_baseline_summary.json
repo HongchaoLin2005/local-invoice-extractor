@@ -1,0 +1,43 @@
+{
+  "model": "Baseline_Qwen2.5_VL_3B_ZeroShot",
+  "disk_mb": 7161.5,
+  "peak_vram_gb": 7.16,
+  "vat_test": {
+    "n": 20,
+    "type_acc": 1.0,
+    "non_null_acc": 0.7256,
+    "null_reject": 0.0,
+    "avg_s": 2.998,
+    "per_field": {
+      "ticket_type": 1.0,
+      "invoice_code": 0.95,
+      "invoice_number": 0.95,
+      "date": 1.0,
+      "buyer_name": 1.0,
+      "buyer_tax_id": 0.25,
+      "seller_name": 0.5,
+      "amount": 0.15,
+      "tax": 0.9,
+      "total": 0.25
+    }
+  },
+  "taxi_test": {
+    "n": 20,
+    "type_acc": 1.0,
+    "non_null_acc": 0.6081,
+    "null_reject": 0.4528,
+    "avg_s": 2.397,
+    "per_field": {
+      "ticket_type": 1.0,
+      "invoice_code": 0.6,
+      "invoice_number": 0.6,
+      "date": 0.7,
+      "buyer_name": 0.8,
+      "buyer_tax_id": 0.75,
+      "seller_name": 0.75,
+      "amount": 0.0,
+      "tax": 0.1,
+      "total": 0.35
+    }
+  }
+}
