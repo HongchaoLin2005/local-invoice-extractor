@@ -122,11 +122,31 @@ def extract_ocr_candidates(ocr_txt):
     return singles, merged
 
 
-def ground_entity_to_ocr(val, singles, merged):
+def _effective_chars(s):
+    return [ch for ch in s if ("\u4e00" <= ch <= "\u9fff") or ch.isalnum()]
+
+
+def _extract_ocr_numbers(ocr_txt):
+    no_coords = re.sub(r"\(\d{2},\d{2}\)", " ", ocr_txt).replace(",", "")
+    nums = set()
+    for m in re.findall(r"\d+(?:\.\d+)?", no_coords):
+        try:
+            nums.add(round(float(m), 2))
+        except Exception:
+            pass
+    return nums
+
+
+def ground_entity_to_ocr(val, singles, merged, reject_ungrounded=True):
     if not val or len(val) < 2:
         return val
     if any(val in s for s in singles) or any(val in m for m in merged):
         return val
+    # Strip hallucinated '站' suffix even when OCR merges station + train number on one line
+    if val.endswith("站") and len(val) >= 3:
+        stem = val[:-1]
+        if any(stem in s for s in singles) or any(stem in m for m in merged):
+            return stem
     prefix_hits = [s for s in singles if len(s) >= 2 and val.startswith(s)]
     if prefix_hits:
         best_prefix = max(prefix_hits, key=len)
@@ -140,7 +160,16 @@ def ground_entity_to_ocr(val, singles, merged):
         if ratio > best_score and ratio >= 0.82 and cand[:3] == val[:3]:
             best_score = ratio
             best_cand = cand
-    return best_cand if best_cand else val
+    if best_cand:
+        return best_cand
+    if reject_ungrounded:
+        all_ocr = "".join(singles)
+        eff = _effective_chars(val)
+        if eff:
+            overlap = sum(1 for ch in eff if ch in all_ocr)
+            if overlap < min(2, len(eff)) or (overlap / len(eff)) < 0.5:
+                return None
+    return val
 
 
 def postprocess_and_ground(raw_out, ocr_txt):
@@ -213,11 +242,41 @@ def postprocess_and_ground(raw_out, ocr_txt):
             elif "total" in vals and "tax" in vals and "amount" not in vals and vals["total"] >= vals["tax"]:
                 out["amount"] = f"{vals['total'] - vals['tax']:.2f}"
 
-    # Generic OCR grounding verifier (eliminates suffix hallucination)
+    # Date year grounding: reject fabricated years absent from OCR text
+    if out["date"]:
+        ocr_compact = re.sub(r"\s+", "", ocr_txt)
+        if out["date"][:4] not in ocr_compact:
+            out["date"] = None
+
+    # Total amount grounding: reject fabricated totals neither in OCR nor equal to amount + tax
+    if out["total"]:
+        try:
+            tot_val = round(float(out["total"]), 2)
+            ocr_nums = _extract_ocr_numbers(ocr_txt)
+            in_ocr = tot_val in ocr_nums
+            matches_sum = False
+            if out["amount"] and out["tax"]:
+                matches_sum = abs(round(float(out["amount"]) + float(out["tax"]), 2) - tot_val) <= 0.02
+            if not in_ocr and not matches_sum:
+                out["total"] = None
+        except Exception:
+            pass
+
+    # Normalize train ticket seller_name, e.g. '中国铁路(Nanjing D3052)' -> '中国铁路(D3052)'
+    if out["ticket_type"] == "火车票" and out["seller_name"] and out["seller_name"].startswith("中国铁路("):
+        tm = re.search(r"\b([GDCZKTYS]\d{1,4}|\d{4})\b", out["seller_name"], re.I)
+        if not tm:
+            tm = re.search(r"([GDCZKTYS]\d{1,4})", out["seller_name"], re.I)
+        if tm:
+            out["seller_name"] = f"中国铁路({tm.group(1).upper()})"
+        else:
+            out["seller_name"] = "中国铁路"
+
+    # Generic OCR grounding verifier (eliminates suffix & ungrounded hallucinations)
     singles, merged = extract_ocr_candidates(ocr_txt)
     for field in ("buyer_name", "seller_name", "origin", "destination"):
-        if out.get(field) and not (field == "seller_name" and out[field].startswith("中国铁路(")):
-            out[field] = ground_entity_to_ocr(out[field], singles, merged)
+        if out.get(field) and not (field == "seller_name" and out[field].startswith("中国铁路")):
+            out[field] = ground_entity_to_ocr(out[field], singles, merged, reject_ungrounded=True)
     return out
 
 
