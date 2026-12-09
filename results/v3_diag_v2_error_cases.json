@@ -1,0 +1,486 @@
+{
+  "field_err": {
+    "buyer_name": 10,
+    "amount": 6,
+    "total": 9,
+    "invoice_code": 14,
+    "invoice_number": 10,
+    "tax": 9,
+    "ticket_type": 2,
+    "seller_name": 2,
+    "date": 2
+  },
+  "field_tot": {
+    "ticket_type": 50,
+    "invoice_code": 49,
+    "invoice_number": 50,
+    "date": 48,
+    "total": 50,
+    "buyer_name": 29,
+    "seller_name": 29,
+    "amount": 29,
+    "tax": 29,
+    "buyer_tax_id": 13
+  },
+  "examples": [
+    {
+      "idx": 1,
+      "has_coord": false,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "buyer_name": {
+          "gt": "郑州大学第一附属医院科研处",
+          "pred": null
+        },
+        "amount": {
+          "gt": "6130.60",
+          "pred": null
+        },
+        "total": {
+          "gt": "6314.52",
+          "pred": "6130.60"
+        }
+      }
+    },
+    {
+      "idx": 2,
+      "has_coord": false,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "invoice_code": {
+          "gt": "7343393415",
+          "pred": "16408531"
+        },
+        "invoice_number": {
+          "gt": "16408531",
+          "pred": "7343393415"
+        },
+        "amount": {
+          "gt": "5756.93",
+          "pred": "345.42"
+        },
+        "tax": {
+          "gt": "345.42",
+          "pred": "5756.93"
+        }
+      }
+    },
+    {
+      "idx": 7,
+      "has_coord": true,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "invoice_code": {
+          "gt": "6937921895",
+          "pred": null
+        },
+        "tax": {
+          "gt": "687.59",
+          "pred": "319.81"
+        },
+        "total": {
+          "gt": "5976.78",
+          "pred": "6976.78"
+        }
+      }
+    },
+    {
+      "idx": 8,
+      "has_coord": false,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "ticket_type": {
+          "gt": "增值税发票",
+          "pred": "出租车票"
+        },
+        "invoice_code": {
+          "gt": "8564296241",
+          "pred": "51981663"
+        },
+        "invoice_number": {
+          "gt": "51981663",
+          "pred": "8564296241"
+        },
+        "seller_name": {
+          "gt": "北京畅行出租车服务有限公司",
+          "pred": null
+        },
+        "amount": {
+          "gt": "4860.55",
+          "pred": "300.00"
+        }
+      }
+    },
+    {
+      "idx": 9,
+      "has_coord": true,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "tax": {
+          "gt": "912.37",
+          "pred": "7930.62"
+        },
+        "total": {
+          "gt": "7930.62",
+          "pred": "912.37"
+        }
+      }
+    },
+    {
+      "idx": 10,
+      "has_coord": true,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "invoice_code": {
+          "gt": "8635396991",
+          "pred": "62003076"
+        },
+        "invoice_number": {
+          "gt": "62003076",
+          "pred": "8635396991"
+        }
+      }
+    },
+    {
+      "idx": 11,
+      "has_coord": true,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "invoice_code": {
+          "gt": "029246997219",
+          "pred": "50201120"
+        },
+        "invoice_number": {
+          "gt": "50201120",
+          "pred": "029246997219"
+        },
+        "amount": {
+          "gt": "8452.88",
+          "pred": "8453.33"
+        },
+        "tax": {
+          "gt": "84.53",
+          "pred": "8537.41"
+        },
+        "total": {
+          "gt": "8537.41",
+          "pred": "17001.74"
+        }
+      }
+    },
+    {
+      "idx": 12,
+      "has_coord": false,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "buyer_name": {
+          "gt": "清华大学计算机科学与技术系",
+          "pred": null
+        }
+      }
+    },
+    {
+      "idx": 13,
+      "has_coord": false,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "buyer_name": {
+          "gt": "深圳大学计算机与软件学院",
+          "pred": null
+        },
+        "amount": {
+          "gt": "2527.90",
+          "pred": "328.63"
+        },
+        "tax": {
+          "gt": "328.63",
+          "pred": "2527.90"
+        },
+        "total": {
+          "gt": "2856.53",
+          "pred": "3866.53"
+        }
+      }
+    },
+    {
+      "idx": 14,
+      "has_coord": true,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "invoice_number": {
+          "gt": "06941676",
+          "pred": "6941676"
+        },
+        "tax": {
+          "gt": "1044.74",
+          "pred": "9081.18"
+        },
+        "total": {
+          "gt": "9081.18",
+          "pred": "10000.00"
+        }
+      }
+    },
+    {
+      "idx": 15,
+      "has_coord": true,
+      "ticket_type": "出租车票",
+      "diffs": {
+        "invoice_code": {
+          "gt": "012289484579",
+          "pred": "1234567890"
+        }
+      }
+    },
+    {
+      "idx": 16,
+      "has_coord": true,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "buyer_name": {
+          "gt": "晨曦青年志愿者协会",
+          "pred": null
+        }
+      }
+    },
+    {
+      "idx": 17,
+      "has_coord": false,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "invoice_code": {
+          "gt": "7244662629",
+          "pred": "10606713"
+        },
+        "invoice_number": {
+          "gt": "10606713",
+          "pred": "7244662629"
+        },
+        "buyer_name": {
+          "gt": "中国社会科学院世界经济与政治研究所",
+          "pred": null
+        },
+        "seller_name": {
+          "gt": "杭州四季青服装商贸城",
+          "pred": "中国社会科学院世界经济与政治研究所"
+        }
+      }
+    },
+    {
+      "idx": 20,
+      "has_coord": false,
+      "ticket_type": "出租车票",
+      "diffs": {
+        "invoice_code": {
+          "gt": "531472632135",
+          "pred": "1727188"
+        },
+        "invoice_number": {
+          "gt": "01727188",
+          "pred": "531472632135"
+        }
+      }
+    },
+    {
+      "idx": 21,
+      "has_coord": false,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "invoice_code": {
+          "gt": "0983099792",
+          "pred": "473501275038"
+        }
+      }
+    },
+    {
+      "idx": 23,
+      "has_coord": true,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "tax": {
+          "gt": "531.73",
+          "pred": "409.77"
+        },
+        "total": {
+          "gt": "4621.96",
+          "pred": "531.73"
+        }
+      }
+    },
+    {
+      "idx": 24,
+      "has_coord": true,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "ticket_type": {
+          "gt": "增值税发票",
+          "pred": "出租车票"
+        }
+      }
+    },
+    {
+      "idx": 26,
+      "has_coord": false,
+      "ticket_type": "出租车票",
+      "diffs": {
+        "invoice_code": {
+          "gt": "217446455966",
+          "pred": "02890451"
+        },
+        "invoice_number": {
+          "gt": "02890451",
+          "pred": "217446455966"
+        }
+      }
+    },
+    {
+      "idx": 29,
+      "has_coord": true,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "invoice_code": {
+          "gt": "685515158344",
+          "pred": "61061685"
+        },
+        "invoice_number": {
+          "gt": "61061685",
+          "pred": "2017-07-04"
+        },
+        "date": {
+          "gt": "2017-07-04",
+          "pred": null
+        },
+        "buyer_name": {
+          "gt": "武汉大学测绘学院",
+          "pred": null
+        }
+      }
+    },
+    {
+      "idx": 31,
+      "has_coord": false,
+      "ticket_type": "出租车票",
+      "diffs": {
+        "invoice_code": {
+          "gt": "426169463390",
+          "pred": null
+        },
+        "invoice_number": {
+          "gt": "29652076",
+          "pred": "426169463390"
+        }
+      }
+    },
+    {
+      "idx": 34,
+      "has_coord": false,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "invoice_code": {
+          "gt": "2919856322",
+          "pred": "62060059"
+        },
+        "buyer_name": {
+          "gt": "鹏城实验室",
+          "pred": null
+        }
+      }
+    },
+    {
+      "idx": 36,
+      "has_coord": false,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "amount": {
+          "gt": "5697.79",
+          "pred": null
+        },
+        "tax": {
+          "gt": "56.98",
+          "pred": "5697.79"
+        }
+      }
+    },
+    {
+      "idx": 38,
+      "has_coord": true,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "buyer_name": {
+          "gt": "南开大学化学学院",
+          "pred": null
+        }
+      }
+    },
+    {
+      "idx": 40,
+      "has_coord": true,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "date": {
+          "gt": "2022-08-20",
+          "pred": null
+        }
+      }
+    },
+    {
+      "idx": 42,
+      "has_coord": false,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "buyer_name": {
+          "gt": "厦门大学经济学院",
+          "pred": null
+        }
+      }
+    },
+    {
+      "idx": 43,
+      "has_coord": false,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "buyer_name": {
+          "gt": "大连理工大学化工学院",
+          "pred": null
+        }
+      }
+    },
+    {
+      "idx": 44,
+      "has_coord": true,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "tax": {
+          "gt": "694.64",
+          "pred": "356.60"
+        },
+        "total": {
+          "gt": "6038.04",
+          "pred": "600.00"
+        }
+      }
+    },
+    {
+      "idx": 45,
+      "has_coord": true,
+      "ticket_type": "增值税发票",
+      "diffs": {
+        "invoice_code": {
+          "gt": "8329401255",
+          "pred": "3333333333"
+        }
+      }
+    },
+    {
+      "idx": 46,
+      "has_coord": true,
+      "ticket_type": "出租车票",
+      "diffs": {
+        "total": {
+          "gt": "170.00",
+          "pred": "170.31"
+        }
+      }
+    }
+  ]
+}
