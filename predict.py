@@ -221,46 +221,66 @@ def postprocess_and_ground(raw_out, ocr_txt):
             if m0:
                 out[k] = m0.group(1)
 
-    # Amount triplet math consistency
-    if out["ticket_type"] in ("增值税发票", "飞机行程单"):
-        vals = {}
-        for k in ("amount", "tax", "total"):
-            if out[k]:
-                try:
-                    vals[k] = float(out[k])
-                except Exception:
-                    pass
+    # Amount triplet math consistency + OCR grounding (prevents fabricated amounts & fixes 2-of-3 math)
+    ocr_nums = _extract_ocr_numbers(ocr_txt)
+    vals = {}
+    in_ocr = {}
+    for k in ("amount", "tax", "total"):
+        if out[k]:
+            try:
+                v = round(float(out[k]), 2)
+                vals[k] = v
+                in_ocr[k] = v in ocr_nums
+            except Exception:
+                pass
+
+    derived_ok = set()
+    if out["ticket_type"] == "增值税发票":
         if len(vals) == 3:
             nums = sorted(vals.values())
-            if abs((nums[0] + nums[1]) - nums[2]) <= 0.02:
+            ocr_cnt = sum(1 for k in ("amount", "tax", "total") if in_ocr.get(k))
+            if abs((nums[0] + nums[1]) - nums[2]) <= 0.02 and ocr_cnt >= 2:
                 out["tax"], out["amount"], out["total"] = f"{nums[0]:.2f}", f"{nums[1]:.2f}", f"{nums[2]:.2f}"
+                derived_ok.update(("amount", "tax", "total"))
+            else:
+                # Recompute the 1 ungrounded field from the 2 OCR-grounded fields
+                if in_ocr.get("amount") and in_ocr.get("total") and not in_ocr.get("tax") and vals["total"] >= vals["amount"]:
+                    out["tax"] = f"{vals['total'] - vals['amount']:.2f}"
+                    derived_ok.add("tax")
+                elif in_ocr.get("amount") and in_ocr.get("tax") and not in_ocr.get("total"):
+                    out["total"] = f"{vals['amount'] + vals['tax']:.2f}"
+                    derived_ok.add("total")
+                elif in_ocr.get("total") and in_ocr.get("tax") and not in_ocr.get("amount") and vals["total"] >= vals["tax"]:
+                    out["amount"] = f"{vals['total'] - vals['tax']:.2f}"
+                    derived_ok.add("amount")
         elif len(vals) == 2:
-            if "total" in vals and "amount" in vals and "tax" not in vals and vals["total"] >= vals["amount"]:
+            if in_ocr.get("total") and in_ocr.get("amount") and "tax" not in vals and vals["total"] > vals["amount"]:
                 out["tax"] = f"{vals['total'] - vals['amount']:.2f}"
-            elif "amount" in vals and "tax" in vals and "total" not in vals:
+                derived_ok.add("tax")
+            elif in_ocr.get("amount") and in_ocr.get("tax") and "total" not in vals:
                 out["total"] = f"{vals['amount'] + vals['tax']:.2f}"
-            elif "total" in vals and "tax" in vals and "amount" not in vals and vals["total"] >= vals["tax"]:
+                derived_ok.add("total")
+            elif in_ocr.get("total") and in_ocr.get("tax") and "amount" not in vals and vals["total"] >= vals["tax"]:
                 out["amount"] = f"{vals['total'] - vals['tax']:.2f}"
+                derived_ok.add("amount")
+    elif out["ticket_type"] == "飞机行程单":
+        if len(vals) == 3:
+            nums = sorted(vals.values())
+            ocr_cnt = sum(1 for k in ("amount", "tax", "total") if in_ocr.get(k))
+            if abs((nums[0] + nums[1]) - nums[2]) <= 0.02 and ocr_cnt >= 2:
+                out["tax"], out["amount"], out["total"] = f"{nums[0]:.2f}", f"{nums[1]:.2f}", f"{nums[2]:.2f}"
+                derived_ok.update(("amount", "tax", "total"))
+
+    # Reject any amount/tax/total that is neither in OCR nor mathematically derived from 2 OCR-grounded fields
+    for k in ("amount", "tax", "total"):
+        if out[k] and (not in_ocr.get(k)) and (k not in derived_ok):
+            out[k] = None
 
     # Date year grounding: reject fabricated years absent from OCR text
     if out["date"]:
         ocr_compact = re.sub(r"\s+", "", ocr_txt)
         if out["date"][:4] not in ocr_compact:
             out["date"] = None
-
-    # Total amount grounding: reject fabricated totals neither in OCR nor equal to amount + tax
-    if out["total"]:
-        try:
-            tot_val = round(float(out["total"]), 2)
-            ocr_nums = _extract_ocr_numbers(ocr_txt)
-            in_ocr = tot_val in ocr_nums
-            matches_sum = False
-            if out["amount"] and out["tax"]:
-                matches_sum = abs(round(float(out["amount"]) + float(out["tax"]), 2) - tot_val) <= 0.02
-            if not in_ocr and not matches_sum:
-                out["total"] = None
-        except Exception:
-            pass
 
     # Normalize train ticket seller_name, e.g. '中国铁路(Nanjing D3052)' -> '中国铁路(D3052)'
     if out["ticket_type"] == "火车票" and out["seller_name"] and out["seller_name"].startswith("中国铁路("):
