@@ -1,0 +1,28 @@
+{
+  "model": "Route3_RapidOCR_MiniLayoutKIE",
+  "ocr_onnx_mb": 15.44,
+  "kie_params_M": 1.24,
+  "kie_fp32_mb": 4.74,
+  "kie_int8_mb": 2.58,
+  "total_size_fp32_mb": 20.18,
+  "total_size_int8_mb": 18.02,
+  "ocr_avg_cpu_s": 1.043,
+  "kie_fp32_avg_cpu_ms": 10.29,
+  "e2e_avg_cpu_s": 1.054,
+  "real_test_vat": {
+    "non_null_acc": 0.8855,
+    "null_reject": 0.9649,
+    "kie_avg_ms": 10.29,
+    "per_field": {
+      "invoice_code": 1.0,
+      "invoice_number": 1.0,
+      "date": 1.0,
+      "buyer_name": 0.7,
+      "buyer_tax_id": 1.0,
+      "seller_name": 0.76,
+      "amount": 0.96,
+      "tax": 0.84,
+      "total": 0.8
+    }
+  }
+}
