@@ -1,0 +1,49 @@
+{
+  "tag": "Balanced_v2_PPOCRv4_Qwen0.5B_LoRA_INT4",
+  "weight_mb": 430.4,
+  "train_s": 718.2,
+  "skipped_train_samples": 0,
+  "vat_test": {
+    "n": 50,
+    "type_acc": 1.0,
+    "non_null_acc": 0.9364,
+    "null_reject": 0.9123,
+    "llm_avg_s": 2.138,
+    "ocr_avg_cpu_s": 1.043,
+    "e2e_avg_s": 3.181,
+    "per_field": {
+      "ticket_type": 1.0,
+      "invoice_code": 0.96,
+      "invoice_number": 1.0,
+      "date": 0.94,
+      "buyer_name": 0.98,
+      "buyer_tax_id": 0.98,
+      "seller_name": 0.98,
+      "amount": 0.82,
+      "tax": 0.84,
+      "total": 0.9
+    }
+  },
+  "taxi_test": {
+    "n": 50,
+    "type_acc": 1.0,
+    "non_null_acc": 0.9375,
+    "null_reject": 0.9927,
+    "llm_avg_s": 1.51,
+    "ocr_avg_cpu_s": 1.123,
+    "e2e_avg_s": 2.632,
+    "per_field": {
+      "ticket_type": 1.0,
+      "invoice_code": 1.0,
+      "invoice_number": 0.98,
+      "date": 0.92,
+      "buyer_name": 1.0,
+      "buyer_tax_id": 1.0,
+      "seller_name": 1.0,
+      "amount": 1.0,
+      "tax": 1.0,
+      "total": 0.84
+    }
+  },
+  "peak_vram_gb": 0.6
+}
