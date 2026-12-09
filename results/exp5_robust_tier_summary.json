@@ -1,0 +1,50 @@
+{
+  "model": "Robust_PaddleOCRVL1.8_INT4_Qwen0.5B_LoRA_INT4",
+  "vl_int4_weight_mb": 824.5,
+  "llm_int4_weight_mb": 430.4,
+  "total_int4_weight_mb": 1254.9,
+  "vl_peak_vram_gb": 1.17,
+  "llm_peak_vram_gb": 0.47,
+  "vat_test": {
+    "n": 15,
+    "type_acc": 1.0,
+    "non_null_acc": 0.7642,
+    "null_reject": 1.0,
+    "ocr_avg_s": 38.359,
+    "llm_avg_s": 1.871,
+    "e2e_avg_s": 40.23,
+    "per_field": {
+      "ticket_type": 1.0,
+      "invoice_code": 1.0,
+      "invoice_number": 1.0,
+      "date": 0.8667,
+      "buyer_name": 1.0,
+      "buyer_tax_id": 1.0,
+      "seller_name": 0.6,
+      "amount": 0.5333,
+      "tax": 0.5333,
+      "total": 0.5333
+    }
+  },
+  "taxi_test": {
+    "n": 15,
+    "type_acc": 0.8667,
+    "non_null_acc": 0.6964,
+    "null_reject": 0.962,
+    "ocr_avg_s": 28.831,
+    "llm_avg_s": 1.49,
+    "e2e_avg_s": 30.321,
+    "per_field": {
+      "ticket_type": 0.8667,
+      "invoice_code": 0.8667,
+      "invoice_number": 0.8667,
+      "date": 0.6,
+      "buyer_name": 1.0,
+      "buyer_tax_id": 1.0,
+      "seller_name": 0.9333,
+      "amount": 1.0,
+      "tax": 1.0,
+      "total": 0.4
+    }
+  }
+}
