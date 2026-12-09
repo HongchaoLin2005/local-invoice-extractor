@@ -1,0 +1,100 @@
+{
+  "zero_shot_ablation": {
+    "tag": "Qwen0.5B_ZeroShot_INT4",
+    "int4": true,
+    "weight_mb": 430.4,
+    "load_s": 7.11,
+    "vat_test": {
+      "n": 50,
+      "type_acc": 0.0,
+      "non_null_acc": 0.0865,
+      "null_reject": 0.9123,
+      "llm_avg_s": 2.263,
+      "ocr_avg_cpu_s": 1.043,
+      "e2e_avg_s": 3.307,
+      "per_field": {
+        "ticket_type": 0.0,
+        "invoice_code": 0.0,
+        "invoice_number": 0.0,
+        "date": 0.66,
+        "buyer_name": 0.08,
+        "buyer_tax_id": 0.78,
+        "seller_name": 0.04,
+        "amount": 0.02,
+        "tax": 0.1,
+        "total": 0.04
+      }
+    },
+    "taxi_test": {
+      "n": 50,
+      "type_acc": 0.0,
+      "non_null_acc": 0.1136,
+      "null_reject": 0.9599,
+      "llm_avg_s": 1.734,
+      "ocr_avg_cpu_s": 1.123,
+      "e2e_avg_s": 2.857,
+      "per_field": {
+        "ticket_type": 0.0,
+        "invoice_code": 0.0,
+        "invoice_number": 0.0,
+        "date": 0.44,
+        "buyer_name": 1.0,
+        "buyer_tax_id": 1.0,
+        "seller_name": 1.0,
+        "amount": 1.0,
+        "tax": 1.0,
+        "total": 0.22
+      }
+    },
+    "peak_vram_gb": 0.52
+  },
+  "balanced_tier": {
+    "tag": "Balanced_PPOCRv4_Qwen0.5B_LoRA_INT4",
+    "int4": true,
+    "weight_mb": 430.4,
+    "load_s": 1.01,
+    "vat_test": {
+      "n": 50,
+      "type_acc": 1.0,
+      "non_null_acc": 0.6972,
+      "null_reject": 0.9649,
+      "llm_avg_s": 1.744,
+      "ocr_avg_cpu_s": 1.043,
+      "e2e_avg_s": 2.787,
+      "per_field": {
+        "ticket_type": 1.0,
+        "invoice_code": 0.78,
+        "invoice_number": 0.92,
+        "date": 0.68,
+        "buyer_name": 0.94,
+        "buyer_tax_id": 0.86,
+        "seller_name": 0.78,
+        "amount": 0.44,
+        "tax": 0.48,
+        "total": 0.7
+      }
+    },
+    "taxi_test": {
+      "n": 50,
+      "type_acc": 1.0,
+      "non_null_acc": 0.8352,
+      "null_reject": 0.9927,
+      "llm_avg_s": 1.436,
+      "ocr_avg_cpu_s": 1.123,
+      "e2e_avg_s": 2.558,
+      "per_field": {
+        "ticket_type": 1.0,
+        "invoice_code": 0.98,
+        "invoice_number": 0.96,
+        "date": 0.62,
+        "buyer_name": 1.0,
+        "buyer_tax_id": 1.0,
+        "seller_name": 1.0,
+        "amount": 1.0,
+        "tax": 1.0,
+        "total": 0.82
+      }
+    },
+    "peak_vram_gb": 0.52
+  }
+}
