@@ -1,0 +1,20 @@
+{
+  "vat_test_strict": {
+    "n": 5,
+    "type_acc": 1.0,
+    "non_null_acc": 0.9,
+    "null_reject": 1.0
+  },
+  "taxi_test_strict": {
+    "n": 49,
+    "type_acc": 1.0,
+    "non_null_acc": 0.936,
+    "null_reject": 0.9926
+  },
+  "unseen_random_entities_50": {
+    "n": 50,
+    "type_acc": 0.96,
+    "non_null_acc": 0.8098,
+    "null_reject": 1.0
+  }
+}
