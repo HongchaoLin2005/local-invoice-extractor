@@ -1,0 +1,13 @@
+# 大模型权重（954MB，请通过 GitHub Release 下载，不要直接提交到 Git 主库）
+models/
+
+# 个人隐私发票与临时测试输出
+test_images/
+output/
+*.pdf
+*.xlsx
+
+# Python 缓存
+__pycache__/
+*.pyc
+.DS_Store
