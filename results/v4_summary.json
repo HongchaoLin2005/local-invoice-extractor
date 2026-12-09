@@ -1,0 +1,200 @@
+{
+  "model": "Balanced_v4_ProductReady_PPOCRv4_Qwen0.5B_INT4",
+  "weight_mb": 430.4,
+  "total_size_mb": 445.9,
+  "peak_vram_gb": 0.6,
+  "train_s": 193.0,
+  "user_2026_invoice_pred": {
+    "ticket_type": "增值税发票",
+    "invoice_code": null,
+    "invoice_number": "26357000000181753111",
+    "date": "2026-07-19",
+    "buyer_name": "中国人民大学国际商学院",
+    "buyer_tax_id": "12100000400002435L",
+    "seller_name": "福州滴滴畅行科技有限公司",
+    "origin": "鼓山镇|中联·东郡花园-南门",
+    "destination": "金山|福州首开中庚聚龙酒店",
+    "amount": "32.82",
+    "tax": "0.98",
+    "total": "33.80"
+  },
+  "v4_hard_targeted_90": {
+    "n": 90,
+    "type_acc": 0.9889,
+    "non_null_acc": 0.9351,
+    "non_null_precision": 0.9498,
+    "non_null_recall": 0.9351,
+    "non_null_f1": 0.9424,
+    "null_reject": 1.0,
+    "counts": {
+      "nn_ok": 605,
+      "nn_tot": 647,
+      "nu_ok": 343,
+      "nu_tot": 343
+    },
+    "per_field": {
+      "ticket_type": 0.9889,
+      "invoice_code": 1.0,
+      "invoice_number": 0.9667,
+      "date": 0.9889,
+      "buyer_name": 0.9889,
+      "buyer_tax_id": 0.9556,
+      "seller_name": 0.8667,
+      "origin": 0.8889,
+      "destination": 0.9111,
+      "amount": 0.9889,
+      "tax": 0.9889,
+      "total": 0.9889
+    },
+    "llm_avg_s": 2.176
+  },
+  "v4_hard_targeted_per_type": {
+    "增值税发票": {
+      "n": 30,
+      "type_acc": 0.9667,
+      "non_null_acc": 0.8949,
+      "non_null_precision": 0.9263,
+      "non_null_recall": 0.8949,
+      "non_null_f1": 0.9103,
+      "null_reject": 1.0,
+      "counts": {
+        "nn_ok": 264,
+        "nn_tot": 295,
+        "nu_ok": 35,
+        "nu_tot": 35
+      },
+      "per_field": {
+        "ticket_type": 0.9667,
+        "invoice_code": 1.0,
+        "invoice_number": 0.9,
+        "date": 0.9667,
+        "buyer_name": 0.9667,
+        "buyer_tax_id": 0.8667,
+        "seller_name": 0.9667,
+        "origin": 0.6667,
+        "destination": 0.7333,
+        "amount": 0.9667,
+        "tax": 0.9667,
+        "total": 0.9667
+      }
+    },
+    "火车票": {
+      "n": 30,
+      "type_acc": 1.0,
+      "non_null_acc": 1.0,
+      "non_null_precision": 1.0,
+      "non_null_recall": 1.0,
+      "non_null_f1": 1.0,
+      "null_reject": 1.0,
+      "counts": {
+        "nn_ok": 202,
+        "nn_tot": 202,
+        "nu_ok": 128,
+        "nu_tot": 128
+      },
+      "per_field": {
+        "ticket_type": 1.0,
+        "invoice_code": 1.0,
+        "invoice_number": 1.0,
+        "date": 1.0,
+        "buyer_name": 1.0,
+        "buyer_tax_id": 1.0,
+        "seller_name": 1.0,
+        "origin": 1.0,
+        "destination": 1.0,
+        "amount": 1.0,
+        "tax": 1.0,
+        "total": 1.0
+      }
+    },
+    "网约车行程单": {
+      "n": 30,
+      "type_acc": 1.0,
+      "non_null_acc": 0.9267,
+      "non_null_precision": 0.9267,
+      "non_null_recall": 0.9267,
+      "non_null_f1": 0.9267,
+      "null_reject": 1.0,
+      "counts": {
+        "nn_ok": 139,
+        "nn_tot": 150,
+        "nu_ok": 180,
+        "nu_tot": 180
+      },
+      "per_field": {
+        "ticket_type": 1.0,
+        "invoice_code": 1.0,
+        "invoice_number": 1.0,
+        "date": 1.0,
+        "buyer_name": 1.0,
+        "buyer_tax_id": 1.0,
+        "seller_name": 0.6333,
+        "origin": 1.0,
+        "destination": 1.0,
+        "amount": 1.0,
+        "tax": 1.0,
+        "total": 1.0
+      }
+    }
+  },
+  "real_vat_test_50": {
+    "n": 50,
+    "type_acc": 0.98,
+    "non_null_acc": 0.9237,
+    "non_null_precision": 0.9356,
+    "non_null_recall": 0.9237,
+    "non_null_f1": 0.9296,
+    "null_reject": 0.9554,
+    "counts": {
+      "nn_ok": 363,
+      "nn_tot": 393,
+      "nu_ok": 150,
+      "nu_tot": 157
+    },
+    "per_field": {
+      "ticket_type": 0.98,
+      "invoice_code": 0.98,
+      "invoice_number": 0.98,
+      "date": 0.98,
+      "buyer_name": 0.96,
+      "buyer_tax_id": 0.92,
+      "seller_name": 0.92,
+      "origin": 1.0,
+      "destination": 1.0,
+      "amount": 0.92,
+      "tax": 0.72,
+      "total": 0.88
+    },
+    "llm_avg_s": 2.296
+  },
+  "real_taxi_test_50": {
+    "n": 50,
+    "type_acc": 1.0,
+    "non_null_acc": 0.9659,
+    "non_null_precision": 0.9341,
+    "non_null_recall": 0.9659,
+    "non_null_f1": 0.9497,
+    "null_reject": 0.984,
+    "counts": {
+      "nn_ok": 170,
+      "nn_tot": 176,
+      "nu_ok": 368,
+      "nu_tot": 374
+    },
+    "per_field": {
+      "ticket_type": 1.0,
+      "invoice_code": 1.0,
+      "invoice_number": 1.0,
+      "date": 0.9,
+      "buyer_name": 1.0,
+      "buyer_tax_id": 1.0,
+      "seller_name": 1.0,
+      "origin": 1.0,
+      "destination": 1.0,
+      "amount": 1.0,
+      "tax": 1.0,
+      "total": 0.86
+    },
+    "llm_avg_s": 1.7
+  }
+}
