@@ -3,7 +3,7 @@
   "benchmarks": {
     "real_test_100": {
       "count": 100,
-      "infer_sec": 25.3,
+      "infer_sec": 27.77,
       "raw_no_rules": {
         "all_12": {
           "precision": 88.74,
@@ -30,23 +30,23 @@
       },
       "with_anti_halluc_rules": {
         "all_12": {
-          "precision": 90.29,
-          "recall": 89.33,
-          "f1": 89.81,
+          "precision": 90.9,
+          "recall": 89.79,
+          "f1": 90.34,
           "null_reject": 99.45,
-          "tp": 586,
-          "pred_nn": 649,
+          "tp": 589,
+          "pred_nn": 648,
           "gt_nn": 656,
           "tn": 541,
           "gt_null": 544
         },
         "amount_3": {
-          "precision": 89.44,
-          "recall": 88.89,
-          "f1": 89.16,
+          "precision": 91.88,
+          "recall": 90.74,
+          "f1": 91.3,
           "null_reject": 100.0,
-          "tp": 144,
-          "pred_nn": 161,
+          "tp": 147,
+          "pred_nn": 160,
           "gt_nn": 162,
           "tn": 138,
           "gt_null": 138
@@ -56,22 +56,22 @@
         "出租车票": {
           "count": 44,
           "all_12": {
-            "precision": 92.66,
-            "recall": 91.82,
-            "f1": 92.24,
+            "precision": 93.58,
+            "recall": 92.73,
+            "f1": 93.15,
             "null_reject": 100.0,
-            "tp": 202,
+            "tp": 204,
             "pred_nn": 218,
             "gt_nn": 220,
             "tn": 308,
             "gt_null": 308
           },
           "amount_3": {
-            "precision": 84.09,
-            "recall": 84.09,
-            "f1": 84.09,
+            "precision": 88.64,
+            "recall": 88.64,
+            "f1": 88.64,
             "null_reject": 100.0,
-            "tp": 37,
+            "tp": 39,
             "pred_nn": 44,
             "gt_nn": 44,
             "tn": 88,
@@ -81,23 +81,23 @@
         "增值税发票": {
           "count": 30,
           "all_12": {
-            "precision": 93.5,
-            "recall": 93.5,
-            "f1": 93.5,
+            "precision": 94.2,
+            "recall": 93.86,
+            "f1": 94.03,
             "null_reject": 97.59,
-            "tp": 259,
-            "pred_nn": 277,
+            "tp": 260,
+            "pred_nn": 276,
             "gt_nn": 277,
             "tn": 81,
             "gt_null": 83
           },
           "amount_3": {
-            "precision": 91.11,
-            "recall": 91.11,
-            "f1": 91.11,
+            "precision": 93.26,
+            "recall": 92.22,
+            "f1": 92.74,
             "null_reject": 100.0,
-            "tp": 82,
-            "pred_nn": 90,
+            "tp": 83,
+            "pred_nn": 89,
             "gt_nn": 90,
             "tn": 0,
             "gt_null": 0
@@ -181,180 +181,180 @@
       }
     },
     "v5_val_500": {
-      "count": 821,
-      "infer_sec": 196.85,
+      "count": 580,
+      "infer_sec": 148.15,
       "raw_no_rules": {
         "all_12": {
-          "precision": 96.82,
-          "recall": 97.07,
-          "f1": 96.94,
-          "null_reject": 98.25,
-          "tp": 5457,
-          "pred_nn": 5636,
-          "gt_nn": 5622,
-          "tn": 4156,
-          "gt_null": 4230
+          "precision": 96.18,
+          "recall": 95.94,
+          "f1": 96.06,
+          "null_reject": 99.58,
+          "tp": 3924,
+          "pred_nn": 4080,
+          "gt_nn": 4090,
+          "tn": 2858,
+          "gt_null": 2870
         },
         "amount_3": {
-          "precision": 97.07,
-          "recall": 98.33,
-          "f1": 97.7,
-          "null_reject": 97.99,
-          "tp": 1294,
-          "pred_nn": 1333,
-          "gt_nn": 1316,
-          "tn": 1124,
-          "gt_null": 1147
+          "precision": 91.93,
+          "recall": 90.61,
+          "f1": 91.26,
+          "null_reject": 99.34,
+          "tp": 888,
+          "pred_nn": 966,
+          "gt_nn": 980,
+          "tn": 755,
+          "gt_null": 760
         }
       },
       "with_anti_halluc_rules": {
         "all_12": {
-          "precision": 96.94,
-          "recall": 96.91,
-          "f1": 96.92,
-          "null_reject": 98.32,
-          "tp": 5448,
-          "pred_nn": 5620,
-          "gt_nn": 5622,
-          "tn": 4159,
-          "gt_null": 4230
+          "precision": 96.86,
+          "recall": 96.53,
+          "f1": 96.69,
+          "null_reject": 99.58,
+          "tp": 3948,
+          "pred_nn": 4076,
+          "gt_nn": 4090,
+          "tn": 2858,
+          "gt_null": 2870
         },
         "amount_3": {
-          "precision": 97.8,
-          "recall": 98.02,
-          "f1": 97.91,
-          "null_reject": 98.17,
-          "tp": 1290,
-          "pred_nn": 1319,
-          "gt_nn": 1316,
-          "tn": 1126,
-          "gt_null": 1147
+          "precision": 94.51,
+          "recall": 93.06,
+          "f1": 93.78,
+          "null_reject": 99.34,
+          "tp": 912,
+          "pred_nn": 965,
+          "gt_nn": 980,
+          "tn": 755,
+          "gt_null": 760
         }
       },
       "by_ticket_type": {
         "出租车票": {
-          "count": 237,
+          "count": 200,
           "all_12": {
-            "precision": 100.0,
-            "recall": 100.0,
-            "f1": 100.0,
+            "precision": 99.1,
+            "recall": 98.9,
+            "f1": 99.0,
             "null_reject": 100.0,
-            "tp": 1177,
-            "pred_nn": 1177,
-            "gt_nn": 1177,
-            "tn": 1667,
-            "gt_null": 1667
+            "tp": 989,
+            "pred_nn": 998,
+            "gt_nn": 1000,
+            "tn": 1400,
+            "gt_null": 1400
           },
           "amount_3": {
-            "precision": 100.0,
-            "recall": 100.0,
-            "f1": 100.0,
+            "precision": 96.46,
+            "recall": 95.5,
+            "f1": 95.98,
             "null_reject": 100.0,
-            "tp": 235,
-            "pred_nn": 235,
-            "gt_nn": 235,
-            "tn": 476,
-            "gt_null": 476
+            "tp": 191,
+            "pred_nn": 198,
+            "gt_nn": 200,
+            "tn": 400,
+            "gt_null": 400
           }
         },
         "增值税发票": {
-          "count": 195,
+          "count": 135,
           "all_12": {
-            "precision": 98.41,
-            "recall": 98.51,
-            "f1": 98.46,
-            "null_reject": 97.39,
-            "tp": 1852,
-            "pred_nn": 1882,
-            "gt_nn": 1880,
-            "tn": 448,
-            "gt_null": 460
+            "precision": 96.76,
+            "recall": 95.94,
+            "f1": 96.35,
+            "null_reject": 99.36,
+            "tp": 1254,
+            "pred_nn": 1296,
+            "gt_nn": 1307,
+            "tn": 311,
+            "gt_null": 313
           },
           "amount_3": {
-            "precision": 99.13,
-            "recall": 97.94,
-            "f1": 98.53,
-            "null_reject": 66.67,
-            "tp": 570,
-            "pred_nn": 575,
-            "gt_nn": 582,
-            "tn": 2,
-            "gt_null": 3
+            "precision": 95.94,
+            "recall": 93.33,
+            "f1": 94.62,
+            "null_reject": 100.0,
+            "tp": 378,
+            "pred_nn": 394,
+            "gt_nn": 405,
+            "tn": 0,
+            "gt_null": 0
           }
         },
         "火车票": {
-          "count": 178,
+          "count": 107,
           "all_12": {
-            "precision": 94.76,
-            "recall": 94.76,
-            "f1": 94.76,
-            "null_reject": 97.26,
-            "tp": 1193,
-            "pred_nn": 1259,
-            "gt_nn": 1259,
-            "tn": 853,
-            "gt_null": 877
+            "precision": 96.53,
+            "recall": 96.53,
+            "f1": 96.53,
+            "null_reject": 99.58,
+            "tp": 778,
+            "pred_nn": 806,
+            "gt_nn": 806,
+            "tn": 476,
+            "gt_null": 478
           },
           "amount_3": {
-            "precision": 91.91,
-            "recall": 98.15,
-            "f1": 94.93,
-            "null_reject": 96.51,
-            "tp": 159,
-            "pred_nn": 173,
-            "gt_nn": 162,
-            "tn": 359,
-            "gt_null": 372
+            "precision": 100.0,
+            "recall": 100.0,
+            "f1": 100.0,
+            "null_reject": 100.0,
+            "tp": 107,
+            "pred_nn": 107,
+            "gt_nn": 107,
+            "tn": 214,
+            "gt_null": 214
           }
         },
         "网约车行程单": {
-          "count": 134,
+          "count": 68,
           "all_12": {
-            "precision": 94.79,
-            "recall": 93.33,
-            "f1": 94.06,
-            "null_reject": 97.85,
-            "tp": 546,
-            "pred_nn": 576,
-            "gt_nn": 585,
-            "tn": 1001,
-            "gt_null": 1023
+            "precision": 99.66,
+            "recall": 99.66,
+            "f1": 99.66,
+            "null_reject": 99.81,
+            "tp": 297,
+            "pred_nn": 298,
+            "gt_nn": 298,
+            "tn": 517,
+            "gt_null": 518
           },
           "amount_3": {
-            "precision": 97.69,
-            "recall": 97.69,
-            "f1": 97.69,
-            "null_reject": 99.63,
-            "tp": 127,
-            "pred_nn": 130,
-            "gt_nn": 130,
-            "tn": 271,
-            "gt_null": 272
+            "precision": 100.0,
+            "recall": 100.0,
+            "f1": 100.0,
+            "null_reject": 100.0,
+            "tp": 68,
+            "pred_nn": 68,
+            "gt_nn": 68,
+            "tn": 136,
+            "gt_null": 136
           }
         },
         "飞机行程单": {
-          "count": 77,
+          "count": 70,
           "all_12": {
-            "precision": 93.66,
-            "recall": 94.31,
-            "f1": 93.99,
-            "null_reject": 93.6,
-            "tp": 680,
-            "pred_nn": 726,
-            "gt_nn": 721,
-            "tn": 190,
-            "gt_null": 203
+            "precision": 92.92,
+            "recall": 92.78,
+            "f1": 92.85,
+            "null_reject": 95.65,
+            "tp": 630,
+            "pred_nn": 678,
+            "gt_nn": 679,
+            "tn": 154,
+            "gt_null": 161
           },
           "amount_3": {
-            "precision": 96.6,
-            "recall": 96.14,
-            "f1": 96.37,
-            "null_reject": 75.0,
-            "tp": 199,
-            "pred_nn": 206,
-            "gt_nn": 207,
-            "tn": 18,
-            "gt_null": 24
+            "precision": 84.85,
+            "recall": 84.0,
+            "f1": 84.42,
+            "null_reject": 50.0,
+            "tp": 168,
+            "pred_nn": 198,
+            "gt_nn": 200,
+            "tn": 5,
+            "gt_null": 10
           }
         }
       }
