@@ -267,14 +267,14 @@ def postprocess_and_ground(raw_out, ocr_txt):
                 out["tax"], out["amount"], out["total"] = f"{nums[0]:.2f}", f"{nums[1]:.2f}", f"{nums[2]:.2f}"
                 derived_ok.update(("amount", "tax", "total"))
             else:
-                # Recompute the 1 ungrounded field from the 2 OCR-grounded fields
-                if in_ocr.get("amount") and in_ocr.get("total") and not in_ocr.get("tax") and vals["total"] >= vals["amount"]:
+                # Recompute the 1 ungrounded/duplicated field from the 2 OCR-grounded fields
+                if in_ocr.get("amount") and in_ocr.get("total") and (not in_ocr.get("tax") or vals["tax"] == vals["total"]) and vals["total"] > vals["amount"]:
                     out["tax"] = f"{vals['total'] - vals['amount']:.2f}"
                     derived_ok.add("tax")
-                elif in_ocr.get("amount") and in_ocr.get("tax") and not in_ocr.get("total"):
+                elif in_ocr.get("amount") and in_ocr.get("tax") and (not in_ocr.get("total") or vals["total"] == vals["amount"]) and vals["tax"] > 0:
                     out["total"] = f"{vals['amount'] + vals['tax']:.2f}"
                     derived_ok.add("total")
-                elif in_ocr.get("total") and in_ocr.get("tax") and not in_ocr.get("amount") and vals["total"] >= vals["tax"]:
+                elif in_ocr.get("total") and in_ocr.get("tax") and (not in_ocr.get("amount") or vals["amount"] == vals["total"]) and vals["total"] > vals["tax"]:
                     out["amount"] = f"{vals['total'] - vals['tax']:.2f}"
                     derived_ok.add("amount")
         elif len(vals) == 2:
@@ -299,6 +299,21 @@ def postprocess_and_ground(raw_out, ocr_txt):
     for k in ("amount", "tax", "total"):
         if out[k] and (not in_ocr.get(k)) and (k not in derived_ok):
             out[k] = None
+
+    # Taxi OCR missing-decimal-point guard (e.g. '57.00' misread as '5700' while '56.70' exists on receipt)
+    if out["ticket_type"] == "出租车票" and out["total"]:
+        try:
+            tot_v = float(out["total"])
+            if tot_v >= 1000.0 and abs(tot_v - round(tot_v)) < 1e-6 and int(round(tot_v)) % 100 == 0:
+                no_coords = re.sub(r"\(\d{2},\d{2}\)", " ", ocr_txt).replace(",", "")
+                dec_cands = [float(x) for x in re.findall(r"\b(\d+\.\d{2})\b", no_coords) if 5.0 < float(x) < 500.0]
+                if dec_cands:
+                    # Prefer decimal candidate closest to tot_v / 100, else largest valid decimal fare on receipt
+                    target = tot_v / 100.0
+                    best = min(dec_cands, key=lambda x: abs(x - target))
+                    out["total"] = f"{best:.2f}"
+        except Exception:
+            pass
 
     # Date year grounding: reject fabricated years absent from OCR text
     if out["date"]:
