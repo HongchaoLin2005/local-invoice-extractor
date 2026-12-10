@@ -189,14 +189,38 @@ def postprocess_and_ground(raw_out, ocr_txt):
         return {k: None for k in FIELDS_12}
 
     out = {k: norm_val(d.get(k)) for k in FIELDS_12}
+    # Normalize platform-name ticket_type slips and enforce non-VAT amount/tax schema
+    if out["ticket_type"] and out["ticket_type"] not in ("增值税发票", "出租车票", "火车票", "飞机行程单", "网约车行程单"):
+        if any(w in out["ticket_type"] for w in ("打车", "出行", "网约车", "滴滴", "高德", "曹操", "T3")):
+            out["ticket_type"] = "网约车行程单"
+        elif any(w in out["ticket_type"] for w in ("出租", "TAXI", "taxi")):
+            out["ticket_type"] = "出租车票"
+        elif any(w in out["ticket_type"] for w in ("铁路", "火车", "动车", "高铁")):
+            out["ticket_type"] = "火车票"
+        elif any(w in out["ticket_type"] for w in ("航空", "机票", "飞机")):
+            out["ticket_type"] = "飞机行程单"
+        elif any(w in out["ticket_type"] for w in ("增值", "电子发票", "发票")):
+            out["ticket_type"] = "增值税发票"
+    if out["ticket_type"] in ("出租车票", "火车票", "网约车行程单"):
+        out["amount"] = None
+        out["tax"] = None
+    if out["ticket_type"] == "出租车票":
+        out["buyer_name"] = None
+        out["buyer_tax_id"] = None
+        out["seller_name"] = None
+        out["origin"] = None
+        out["destination"] = None
+
     for k in ("amount", "tax", "total"):
         if out[k]:
             mm = re.search(r"-?\d+(?:\.\d+)?", out[k].replace(",", ""))
             out[k] = f"{float(mm.group(0)):.2f}" if mm else None
     if out["date"]:
         mm = re.search(r"(20\d{2})\D+(\d{1,2})\D+(\d{1,2})", out["date"])
-        if mm:
+        if mm and 1 <= int(mm.group(2)) <= 12 and 1 <= int(mm.group(3)) <= 31:
             out["date"] = f"{mm.group(1)}-{int(mm.group(2)):02d}-{int(mm.group(3)):02d}"
+        else:
+            out["date"] = None
 
     # Filter placeholders & URLs
     if out["buyer_tax_id"]:
