@@ -115,7 +115,7 @@ def main():
     recorder = MetricsRecorder()
     args = TrainingArguments(
         output_dir=f"{CKPT_DIR}/runs",
-        num_train_epochs=3,
+        num_train_epochs=2,
         per_device_train_batch_size=8,
         per_device_eval_batch_size=8,
         gradient_accumulation_steps=2,
@@ -190,7 +190,7 @@ def main():
             "trainable_pct": round(trainable_p / total_p * 100, 4),
         },
         "hyperparameters": {
-            "epochs": 3, "effective_batch_size": 16, "learning_rate": 2e-4,
+            "epochs": 2, "effective_batch_size": 16, "learning_rate": 2e-4,
             "lr_scheduler": "cosine", "warmup_steps": 50, "weight_decay": 0.01,
             "precision": "bf16", "max_seq_len": 1536, "prompt_loss_masked": True,
         },
