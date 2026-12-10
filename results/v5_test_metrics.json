@@ -1,0 +1,363 @@
+{
+  "model_dir": "/root/autodl-tmp/v5/ckpt/v5_int4_release",
+  "benchmarks": {
+    "real_test_100": {
+      "count": 100,
+      "infer_sec": 22.84,
+      "raw_no_rules": {
+        "all_12": {
+          "precision": 77.03,
+          "recall": 73.63,
+          "f1": 75.29,
+          "null_reject": 99.08,
+          "tp": 483,
+          "pred_nn": 627,
+          "gt_nn": 656,
+          "tn": 539,
+          "gt_null": 544
+        },
+        "amount_3": {
+          "precision": 86.36,
+          "recall": 82.1,
+          "f1": 84.18,
+          "null_reject": 100.0,
+          "tp": 133,
+          "pred_nn": 154,
+          "gt_nn": 162,
+          "tn": 138,
+          "gt_null": 138
+        }
+      },
+      "with_anti_halluc_rules": {
+        "all_12": {
+          "precision": 79.74,
+          "recall": 75.0,
+          "f1": 77.3,
+          "null_reject": 99.26,
+          "tp": 492,
+          "pred_nn": 617,
+          "gt_nn": 656,
+          "tn": 540,
+          "gt_null": 544
+        },
+        "amount_3": {
+          "precision": 88.74,
+          "recall": 82.72,
+          "f1": 85.62,
+          "null_reject": 100.0,
+          "tp": 134,
+          "pred_nn": 151,
+          "gt_nn": 162,
+          "tn": 138,
+          "gt_null": 138
+        }
+      },
+      "by_ticket_type": {
+        "出租车票": {
+          "count": 44,
+          "all_12": {
+            "precision": 72.99,
+            "recall": 70.0,
+            "f1": 71.46,
+            "null_reject": 99.03,
+            "tp": 154,
+            "pred_nn": 211,
+            "gt_nn": 220,
+            "tn": 305,
+            "gt_null": 308
+          },
+          "amount_3": {
+            "precision": 78.05,
+            "recall": 72.73,
+            "f1": 75.29,
+            "null_reject": 100.0,
+            "tp": 32,
+            "pred_nn": 41,
+            "gt_nn": 44,
+            "tn": 88,
+            "gt_null": 88
+          }
+        },
+        "增值税发票": {
+          "count": 30,
+          "all_12": {
+            "precision": 89.88,
+            "recall": 83.39,
+            "f1": 86.52,
+            "null_reject": 98.8,
+            "tp": 231,
+            "pred_nn": 257,
+            "gt_nn": 277,
+            "tn": 82,
+            "gt_null": 83
+          },
+          "amount_3": {
+            "precision": 94.19,
+            "recall": 90.0,
+            "f1": 92.05,
+            "null_reject": 100.0,
+            "tp": 81,
+            "pred_nn": 86,
+            "gt_nn": 90,
+            "tn": 0,
+            "gt_null": 0
+          }
+        },
+        "火车票": {
+          "count": 16,
+          "all_12": {
+            "precision": 80.0,
+            "recall": 78.57,
+            "f1": 79.28,
+            "null_reject": 100.0,
+            "tp": 88,
+            "pred_nn": 110,
+            "gt_nn": 112,
+            "tn": 80,
+            "gt_null": 80
+          },
+          "amount_3": {
+            "precision": 100.0,
+            "recall": 100.0,
+            "f1": 100.0,
+            "null_reject": 100.0,
+            "tp": 16,
+            "pred_nn": 16,
+            "gt_nn": 16,
+            "tn": 32,
+            "gt_null": 32
+          }
+        },
+        "网约车行程单": {
+          "count": 9,
+          "all_12": {
+            "precision": 51.52,
+            "recall": 44.74,
+            "f1": 47.89,
+            "null_reject": 100.0,
+            "tp": 17,
+            "pred_nn": 33,
+            "gt_nn": 38,
+            "tn": 70,
+            "gt_null": 70
+          },
+          "amount_3": {
+            "precision": 71.43,
+            "recall": 55.56,
+            "f1": 62.5,
+            "null_reject": 100.0,
+            "tp": 5,
+            "pred_nn": 7,
+            "gt_nn": 9,
+            "tn": 18,
+            "gt_null": 18
+          }
+        },
+        "飞机行程单": {
+          "count": 1,
+          "all_12": {
+            "precision": 33.33,
+            "recall": 22.22,
+            "f1": 26.67,
+            "null_reject": 100.0,
+            "tp": 2,
+            "pred_nn": 6,
+            "gt_nn": 9,
+            "tn": 3,
+            "gt_null": 3
+          },
+          "amount_3": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "null_reject": 100.0,
+            "tp": 0,
+            "pred_nn": 1,
+            "gt_nn": 3,
+            "tn": 0,
+            "gt_null": 0
+          }
+        }
+      }
+    },
+    "v5_val_500": {
+      "count": 578,
+      "infer_sec": 128.39,
+      "raw_no_rules": {
+        "all_12": {
+          "precision": 96.27,
+          "recall": 95.4,
+          "f1": 95.83,
+          "null_reject": 98.05,
+          "tp": 3920,
+          "pred_nn": 4072,
+          "gt_nn": 4109,
+          "tn": 2772,
+          "gt_null": 2827
+        },
+        "amount_3": {
+          "precision": 95.77,
+          "recall": 98.04,
+          "f1": 96.89,
+          "null_reject": 96.47,
+          "tp": 950,
+          "pred_nn": 992,
+          "gt_nn": 969,
+          "tn": 738,
+          "gt_null": 765
+        }
+      },
+      "with_anti_halluc_rules": {
+        "all_12": {
+          "precision": 96.47,
+          "recall": 95.16,
+          "f1": 95.81,
+          "null_reject": 98.05,
+          "tp": 3910,
+          "pred_nn": 4053,
+          "gt_nn": 4109,
+          "tn": 2772,
+          "gt_null": 2827
+        },
+        "amount_3": {
+          "precision": 96.52,
+          "recall": 97.42,
+          "f1": 96.97,
+          "null_reject": 96.34,
+          "tp": 944,
+          "pred_nn": 978,
+          "gt_nn": 969,
+          "tn": 737,
+          "gt_null": 765
+        }
+      },
+      "by_ticket_type": {
+        "出租车票": {
+          "count": 111,
+          "all_12": {
+            "precision": 100.0,
+            "recall": 98.9,
+            "f1": 99.45,
+            "null_reject": 100.0,
+            "tp": 541,
+            "pred_nn": 541,
+            "gt_nn": 547,
+            "tn": 785,
+            "gt_null": 785
+          },
+          "amount_3": {
+            "precision": 100.0,
+            "recall": 100.0,
+            "f1": 100.0,
+            "null_reject": 100.0,
+            "tp": 109,
+            "pred_nn": 109,
+            "gt_nn": 109,
+            "tn": 224,
+            "gt_null": 224
+          }
+        },
+        "增值税发票": {
+          "count": 151,
+          "all_12": {
+            "precision": 98.82,
+            "recall": 97.34,
+            "f1": 98.07,
+            "null_reject": 98.28,
+            "tp": 1425,
+            "pred_nn": 1442,
+            "gt_nn": 1464,
+            "tn": 342,
+            "gt_null": 348
+          },
+          "amount_3": {
+            "precision": 98.64,
+            "recall": 96.88,
+            "f1": 97.75,
+            "null_reject": 0.0,
+            "tp": 435,
+            "pred_nn": 441,
+            "gt_nn": 449,
+            "tn": 0,
+            "gt_null": 4
+          }
+        },
+        "火车票": {
+          "count": 137,
+          "all_12": {
+            "precision": 94.39,
+            "recall": 94.09,
+            "f1": 94.24,
+            "null_reject": 97.35,
+            "tp": 908,
+            "pred_nn": 962,
+            "gt_nn": 965,
+            "tn": 661,
+            "gt_null": 679
+          },
+          "amount_3": {
+            "precision": 90.23,
+            "recall": 99.17,
+            "f1": 94.49,
+            "null_reject": 95.86,
+            "tp": 120,
+            "pred_nn": 133,
+            "gt_nn": 121,
+            "tn": 278,
+            "gt_null": 290
+          }
+        },
+        "网约车行程单": {
+          "count": 109,
+          "all_12": {
+            "precision": 93.97,
+            "recall": 87.34,
+            "f1": 90.54,
+            "null_reject": 98.18,
+            "tp": 421,
+            "pred_nn": 448,
+            "gt_nn": 482,
+            "tn": 811,
+            "gt_null": 826
+          },
+          "amount_3": {
+            "precision": 97.12,
+            "recall": 96.19,
+            "f1": 96.65,
+            "null_reject": 99.1,
+            "tp": 101,
+            "pred_nn": 104,
+            "gt_nn": 105,
+            "tn": 220,
+            "gt_null": 222
+          }
+        },
+        "飞机行程单": {
+          "count": 70,
+          "all_12": {
+            "precision": 93.18,
+            "recall": 94.47,
+            "f1": 93.82,
+            "null_reject": 91.53,
+            "tp": 615,
+            "pred_nn": 660,
+            "gt_nn": 651,
+            "tn": 173,
+            "gt_null": 189
+          },
+          "amount_3": {
+            "precision": 93.72,
+            "recall": 96.76,
+            "f1": 95.21,
+            "null_reject": 60.0,
+            "tp": 179,
+            "pred_nn": 191,
+            "gt_nn": 185,
+            "tn": 15,
+            "gt_null": 25
+          }
+        }
+      }
+    }
+  }
+}
